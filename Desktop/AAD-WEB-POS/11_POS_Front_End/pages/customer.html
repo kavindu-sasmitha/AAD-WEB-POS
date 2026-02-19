@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Page</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+      color: #1a202c;
+      min-height: 100vh;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #2d3748;
+      font-size: 2.25rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    /* Form Area */
+    .form-section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4a5568;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #fafbfc;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #4299e1;
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+      background: white;
+    }
+
+    input[type="text"]::placeholder {
+      color: #a0aec0;
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 1.8rem;
+    }
+
+    button {
+      padding: 0.75rem 1.6rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: white;
+    }
+
+    #submit {
+      background: #38a169;
+    }
+    #submit:hover {
+      background: #2f855a;
+      transform: translateY(-1px);
+    }
+
+    #update {
+      background: #3182ce;
+    }
+    #update:hover {
+      background: #2b6cb0;
+      transform: translateY(-1px);
+    }
+
+    #delete {
+      background: #e53e3e;
+    }
+    #delete:hover {
+      background: #c53030;
+      transform: translateY(-1px);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 1.1rem 1.25rem;
+      text-align: left;
+    }
+
+    th {
+      background: #2d3748;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background-color 0.15s;
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f7fafc;
+    }
+
+    td button {
+      background: #f6e05e;
+      color: #744210;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    td button:hover {
+      background: #d4c757;
+      transform: translateY(-1px);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .button-group {
+        flex-direction: column;
+      }
+      button {
+        width: 100%;
+      }
+      .form-section {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+
+
+</head>
+<body>
+
+<div class="container">
+
+  <h1>CUSTOMER PAGE</h1>
+
+  <div class="form-section">
+    <div class="input-group">
+      <label for="cid">Customer ID</label>
+      <input id="cid" type="text" placeholder="Enter Customer ID">
+    </div>
+
+    <div class="input-group">
+      <label for="name">Customer Name</label>
+      <input id="name" type="text" placeholder="Enter Customer Name">
+    </div>
+
+    <div class="input-group">
+      <label for="address">Customer Address</label>
+      <input id="address" type="text" placeholder="Enter Customer Address">
+    </div>
+
+    <div class="button-group">
+      <button id="submit" onclick="saveCustomer()">Submit</button>
+      <button id="update" onclick="updateCustomer()">Update</button>
+      <button id="delete" onclick="deleteCustomer()">Delete</button>
+    </div>
+  </div>
+
+  <table id="customers">
+    <thead>
+    <tr>
+      <th>Customer ID</th>
+      <th>Name</th>
+      <th>Address</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+
+  function saveCustomer() {
+    let id = $("#cid").val();
+    let name = $("#name").val();
+    let address = $("#address").val();
+
+    $.ajax({
+      url:'http://localhost:8080/api/v1/customer',
+      method: 'POST',
+      contentType:'application/json',
+      data:JSON.stringify({
+        id: id,
+        name: name,
+        address : address
+      }),
+      success:function (response){
+       if(response.status==201){
+         alert(response.message);
+         getAllCustomers()
+       }else{
+         alert("internal server error");
+       }
+      },
+      error:function(error){
+        alert(error.message)
+      }
+    });
+    alert("Save Customer")
+  }
+
+  function updateCustomer() {
+    let id =$("#cid").val();
+    let name = $("#name").val();
+    let address = $("#address").val()
+    $.ajax({
+      url:'http://localhost:8080/api/v1/customer',
+      method: 'PUT',
+      contentType:'application/json',
+      data:JSON.stringify({
+        id: id,
+        name: name,
+        address : address
+      }),
+      success:function (response){
+        if(response.status==200){
+          alert(response.message);
+        }
+      },
+      error:function(error){
+        alert(error.message)
+      }
+    });
+    alert("Update Customer")
+  }
+
+  function getAllCustomers() {
+    $("#customers tbody").empty();
+
+    $.ajax({
+      url: 'http://localhost:8080/api/v1/customer/all',
+      method: 'GET',
+      success: function (response) {
+        console.log(response);
+
+        for (let customer of response) {
+          const tablerow = `<tr>
+                    <td>${customer.id}</td>
+                    <td>${customer.name}</td>
+                    <td>${customer.address}</td>
+                    <td>
+                        <button onclick="editCustomer('${customer.id}', '${customer.name}', '${customer.address}')">Edit</button>
+                    </td>
+                </tr>`;
+
+          $("#customers tbody").append(tablerow);
+        }
+      },
+      error: function (error) {
+        console.error("Error loading customers: ", error);
+      }
+    });
+  }
+
+  function editCustomer(id, name, address) {
+    $("#cid").val(id);
+    $("#name").val(name);
+    $("#address").val(address);
+  }
+
+  $(document).ready(function() {
+    getAllCustomers();
+  });
+
+
+  function deleteCustomer() {
+    const id = $("#cid").val();
+
+
+    const customerData = {
+      id: id
+    };
+
+    $.ajax({
+      url: "http://localhost:8080/api/v1/customer/"+id,
+      method: 'DELETE',
+      success: function (response) {
+        alert("Customer Deleted successfully!");
+      },
+      error: function (error) {
+        console.log(error);
+        alert("Error occurred!");
+      }
+    });
+  }
+
+</script>
+</body>
+</html>

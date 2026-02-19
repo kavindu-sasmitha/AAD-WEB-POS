@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Item Page</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+      color: #1a202c;
+      min-height: 100vh;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #2d3748;
+      font-size: 2.25rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    .form-section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4a5568;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #fafbfc;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #4299e1;
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+      background: white;
+    }
+
+    input[type="text"]::placeholder {
+      color: #a0aec0;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 1.8rem;
+    }
+
+    button {
+      padding: 0.75rem 1.6rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: white;
+    }
+
+    #submit {
+      background: #38a169;
+    }
+    #submit:hover {
+      background: #2f855a;
+      transform: translateY(-1px);
+    }
+
+    #update {
+      background: #3182ce;
+    }
+    #update:hover {
+      background: #2b6cb0;
+      transform: translateY(-1px);
+    }
+
+    #delete {
+      background: #e53e3e;
+    }
+    #delete:hover {
+      background: #c53030;
+      transform: translateY(-1px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 1.1rem 1.25rem;
+      text-align: left;
+    }
+
+    th {
+      background: #2d3748;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    tr {
+      border-bottom: 1px solid #edf2f7;
+      transition: background-color 0.15s;
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f7fafc;
+    }
+
+    td button {
+      background: #f6e05e;
+      color: #744210;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    td button:hover {
+      background: #d4c757;
+      transform: translateY(-1px);
+    }
+
+    /* Responsive design for mobile */
+    @media (max-width: 640px) {
+      .button-group {
+        flex-direction: column;
+      }
+      button {
+        width: 100%;
+      }
+      .form-section {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      /* Make table responsive (card style on small screens) */
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead tr {
+        display: none;
+      }
+      tr {
+        margin-bottom: 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+      }
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.9rem 1.25rem;
+        border-bottom: 1px solid #edf2f7;
+      }
+      td:last-child {
+        border-bottom: none;
+      }
+      td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        width: 40%;
+        color: #4a5568;
+      }
+    }
+  </style>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>ITEM PAGE</h1>
+
+  <div class="form-section">
+    <div class="input-group">
+      <label for="item_id">Item Code</label>
+      <input id="item_id" type="text" placeholder="Enter Item ID">
+    </div>
+
+    <div class="input-group">
+      <label for="item_name">Item Name</label>
+      <input id="item_name" type="text" placeholder="Enter Item name">
+    </div>
+
+    <div class="input-group">
+      <label for="item_price">Unit Price</label>
+      <input id="item_price" type="text" placeholder="Enter Item price">
+    </div>
+
+    <div class="input-group">
+      <label for="qty">Quantity</label>
+      <input id="qty" type="text" placeholder="Enter Item qty">
+    </div>
+
+    <div class="button-group">
+      <button id="submit" onclick="saveItem()">Submit</button>
+      <button id="update" onclick="updateItem()">Update</button>
+      <button id="delete" onclick="deleteItems()">Delete</button>
+    </div>
+  </div>
+
+  <table id="customers">
+    <thead>
+    <tr>
+      <th>Item ID</th>
+      <th>Item Name</th>
+      <th>Item Price</th>
+      <th>Qty</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</div>
+
+<script>
+  function saveItem(){
+    let item_code=$('#item_id').val();
+    let item_name=$('#item_name').val();
+    let item_price=$('#item_price').val();
+    let qty=$('#qty').val();
+
+    $.ajax({
+      url:'http://localhost:8080/api/v1/item',
+      method: 'POST',
+      contentType: 'application/json',
+      data:JSON.stringify({
+        item_code:item_code,
+        item_name:item_name,
+        item_price:item_price,
+        qty:qty
+      }),
+      success:function (response){
+        if(response.status==201){
+          alert(response.message);
+        }
+      }
+    }).done(function(response){
+      alert(response);
+    })
+  }
+
+  function updateItem(){
+    let item_code=$('#item_id').val();
+    let item_name=$('#item_name').val();
+    let item_price=$('#item_price').val();
+    let qty=$('#qty').val();
+    $.ajax({
+      url:'http://localhost:8080/api/v1/item',
+      method: 'PUT',
+      contentType: 'application/json',
+      data:JSON.stringify({
+        item_code:item_code,
+        item_name:item_name,
+        item_price:item_price,
+        qty:qty
+      }),
+      success:function (response){
+        if(response.status==200){
+          alert(response.message);
+        }
+      }
+    })
+  }
+
+  function deleteItems(){
+    let item_code=$('#item_id').val();
+    $.ajax({
+      url:'http://localhost:8080/api/v1/item',
+      method: 'DELETE',
+      contentType: 'application/json',
+      data:JSON.stringify({
+        item_code:item_code
+      }),
+      success:function (response){
+        alert("Item Deleted Successfully")
+      }
+    })
+  }
+
+  function getAllItems() {
+    $("#customers tbody").empty();
+
+    $.ajax({
+      url: 'http://localhost:8080/api/v1/item/all',
+      method: 'GET',
+      success: function (response) {
+        console.log(response);
+
+        for (let item of response) {
+          const tablerow = `<tr>
+                    <td>${item.item_code}</td>
+                    <td>${item.item_name}</td>
+                    <td>${item.item_price}</td>
+                    <td>${item.qty}</td>
+                    <td>
+                        <button onclick="editItem('${item.item_code}', '${item.item_name}', '${item.item_price}', '${item.qty}')">Edit</button>
+                    </td>
+                </tr>`;
+
+          $("#customers tbody").append(tablerow);
+        }
+      },
+      error: function (error) {
+        console.error("Error loading items: ", error);
+      }
+    });
+  }
+
+  function editItem(item_code, item_name, item_price, qty) {
+    $('#item_id').val(item_code);
+    $('#item_name').val(item_name);
+    $('#item_price').val(item_price);
+    $('#qty').val(qty);
+  }
+
+  $(document).ready(function() {
+    getAllItems();
+  });
+
+</script>
+
+</body>
+</html>

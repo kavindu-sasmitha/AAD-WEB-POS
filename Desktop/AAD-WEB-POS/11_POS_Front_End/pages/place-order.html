@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ORDER PAGE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: #1a202c;
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 2.25rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fafbfc;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+            background: white;
+        }
+
+        .add-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .quantity-input {
+            max-width: 140px;
+        }
+
+        .btn-add {
+            background: #38a169;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-add:hover {
+            background: #2f855a;
+            transform: translateY(-1px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        th, td {
+            padding: 1.1rem 1.25rem;
+            text-align: left;
+        }
+
+        th {
+            background: #2d3748;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        tr {
+            border-bottom: 1px solid #edf2f7;
+            transition: background-color 0.15s;
+        }
+
+        tr:hover {
+            background-color: #f7fafc;
+        }
+
+        .btn-place {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .btn-place:hover {
+            background: #2b6cb0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(49, 130, 206, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .add-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .quantity-input {
+                max-width: none;
+            }
+            .btn-add {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 640px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                display: none;
+            }
+            tr {
+                margin-bottom: 1rem;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+            }
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.9rem 1.25rem;
+                border-bottom: 1px solid #edf2f7;
+            }
+            td:last-child {
+                border-bottom: none;
+            }
+            td:before {
+                content: attr(data-label);
+                font-weight: bold;
+                width: 40%;
+                color: #4a5568;
+            }
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>ORDER PAGE</h1>
+
+    <div class="card">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="orderId">Order ID</label>
+                <input type="text" id="orderId" placeholder="e.g. O001">
+            </div>
+            <div class="form-group">
+                <label for="orderDate">Order Date</label>
+                <input type="date" id="orderDate">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="customer">Customer</label>
+                <select id="customer">
+                    <option value="">Select Customer</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="add-section">
+            <div class="form-group" style="flex: 2;">
+                <label for="Item">Item</label>
+                <select id="Item">
+                    <option value="">Select Item</option>
+                </select>
+            </div>
+            <div class="form-group quantity-input">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" placeholder="Qty" min="1" value="1">
+            </div>
+            <button class="btn-add" onclick="addToCart()">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <table id="orders">
+        <thead>
+        <tr>
+            <th>Item ID</th>
+            <th>Item Name</th>
+            <th>Unit Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <button class="btn-place" onclick="placeOrder()">PLACE ORDER</button>
+
+</div>
+
+<script>
+    let cart = [];
+
+    $(document).ready(function() {
+
+        $('#orderDate').val(new Date().toISOString().split('T')[0]);
+
+
+        $.ajax({
+            url: 'http://localhost:8080/api/v1/customer/all',
+            type: 'GET',
+            success: function(res) {
+                res.forEach(cust => {
+                    $('#customer').append(`<option value="${cust.id}">${cust.name}</option>`);
+                });
+            }
+        });
+
+        $.ajax({
+            url: 'http://localhost:8080/api/v1/item/all',
+            type: 'GET',
+            success: function(res) {
+                res.forEach(item => {
+                    $('#Item').append(`
+                <option value="${item.item_code}" data-name="${item.item_name}" data-price="${item.item_price}">
+                    ${item.item_name}
+                </option>`);
+                });
+            }
+        });
+    });
+
+    function addToCart() {
+        let item = $('#Item option:selected');
+        let itemId = item.val();
+        let itemName = item.data('name');
+        let unitPrice = parseFloat(item.data('price'));
+        let qty = parseInt($('#quantity').val());
+
+        if (!itemId || qty <= 0) { alert("Invalid selection"); return; }
+
+        let total = (unitPrice * qty).toFixed(2);
+
+        // Table එකට එකතු කිරීම
+        $('#orders tbody').append(`
+            <tr>
+                <td data-label="Item ID">${itemId}</td>
+                <td data-label="Item Name">${itemName}</td>
+                <td data-label="Unit Price">${unitPrice}</td>
+                <td data-label="Qty">${qty}</td>
+                <td data-label="Total">${total}</td>
+            </tr>
+        `);
+
+
+        cart.push({
+            itemId: itemId,
+            itemQty: qty,
+            unitPrice: unitPrice
+        });
+    }
+
+    function placeOrder() {
+
+        let orderData = {
+            orderID: $('#orderId').val(),
+            date: $('#orderDate').val(),
+            customerID: $('#customer').val(),
+            orderDetailDTOList: cart
+        };
+
+        if (!orderData.orderID || !orderData.customerID || cart.length === 0) {
+            alert("Please complete all fields!");
+            return;
+        }
+
+        $.ajax({
+            url: 'http://localhost:8080/api/v1/order',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(orderData),
+            success: function(response) {
+                if (response.status) {
+                    alert(response.message);
+                }
+
+                location.reload();
+            },
+            error: function(err) {
+                alert("Error: " + err.responseText);
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
