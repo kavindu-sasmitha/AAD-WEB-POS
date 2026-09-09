@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Nomination Registry</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="mark">TR</div>
+    <div class="title-block">
+      <h1>Training Nomination Registry</h1>
+      <p>Duplicate-safe nomination intake for government training programmes</p>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- Left column: setup -->
+  <section class="col col-setup">
+    <div class="panel">
+      <h2>New training programme</h2>
+      <form id="training-form">
+        <label>Title
+          <input type="text" id="t-title" required placeholder="e.g. Digital Records Management">
+        </label>
+        <label>Date
+          <input type="date" id="t-date" required>
+        </label>
+        <label>Venue
+          <input type="text" id="t-venue" required placeholder="e.g. Head Office Auditorium">
+        </label>
+        <label>Trainer / resource person
+          <input type="text" id="t-trainer" required placeholder="e.g. Dr. C. Wijesinghe">
+        </label>
+        <label>Maximum participants
+          <input type="number" id="t-max" min="1" required placeholder="e.g. 50">
+        </label>
+        <button type="submit" class="btn btn-primary">Create programme</button>
+      </form>
+      <p id="training-msg" class="msg"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Select programme</h2>
+      <label>Training programme
+        <select id="training-select"></select>
+      </label>
+      <div id="training-capacity" class="capacity"></div>
+    </div>
+  </section>
+
+  <!-- Middle column: submit nominations -->
+  <section class="col col-submit">
+    <div class="panel">
+      <h2>Submit nominations</h2>
+      <p class="hint">Simulates a department emailing back its nomination list. Pick the department, tick officers, submit — as many times as you like, from any department.</p>
+      <label>Nominating department
+        <select id="department-select"></select>
+      </label>
+      <div id="officer-checklist" class="checklist"></div>
+      <button id="submit-nominations" class="btn btn-primary">Submit nomination list</button>
+    </div>
+
+    <div class="panel" id="result-panel" hidden>
+      <h2>Result of this submission</h2>
+      <div id="result-confirmed"></div>
+      <div id="result-waitlisted"></div>
+      <div id="result-duplicates"></div>
+    </div>
+  </section>
+
+  <!-- Right column: registry state -->
+  <section class="col col-registry">
+    <div class="panel">
+      <h2>Confirmed nominations <span id="nom-count" class="count-badge">0</span></h2>
+      <table class="data-table" id="nominations-table">
+        <thead>
+          <tr><th>Employee No</th><th>Officer</th><th>Nominated by</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note" id="nominations-empty">No nominations yet for this programme.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Waiting list <span id="waitlist-count" class="count-badge count-badge-waitlist">0</span></h2>
+      <p class="hint">Capacity is full once seats run out — every valid nomination after that is queued here in the exact order it arrived. If a confirmed seat is cancelled, position #1 here is promoted automatically.</p>
+      <table class="data-table" id="waitlist-table">
+        <thead>
+          <tr><th>#</th><th>Employee No</th><th>Officer</th><th>Nominated by</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note" id="waitlist-empty">No one is on the waiting list.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Duplicate attempts blocked <span id="dup-count" class="count-badge count-badge-alert">0</span></h2>
+      <p class="hint">Every time a department tries to nominate someone already confirmed for this programme, it's logged here instead of silently failing — this is the audit trail a coordinator used to have to reconstruct by hand from Excel files and emails.</p>
+      <table class="data-table" id="duplicates-table">
+        <thead>
+          <tr><th>Officer</th><th>Already nominated by</th><th>Blocked attempt from</th><th>When</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-note" id="duplicates-empty">No duplicate attempts logged.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+/* ---------- CSS Variables ---------- */
+:root {
+  --ink: #222222;
+  --ink-soft: #666666;
+  --line: #cccccc;
+  --paper: #f9f9f9;
+  --panel: #ffffff;
+  --primary: #0056b3;
+  --primary-hover: #004085;
+  --confirm: #28a745;
+  --confirm-bg: #e6f4ea;
+  --alert: #dc3545;
+  --alert-bg: #fbebed;
+  --waitlist: #b8860b;
+  --waitlist-bg: #fdf3d9;
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  background: #333333;
+  color: #ffffff;
+  padding: 10px 20px;
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mark {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+}
+.title-block h1 {
+  font-size: 18px;
+  margin: 0;
+}
+.title-block p {
+  font-size: 12px;
+  margin: 2px 0 0 0;
+  color: #ccc;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px;
+}
+
+.panel h2 {
+  font-size: 15px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+/* ---------- Forms & Inputs ---------- */
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 6px 8px;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.msg {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.msg.ok { color: var(--confirm); }
+.msg.err { color: var(--alert); }
+
+.capacity {
+  font-size: 12px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* ---------- Checklist ---------- */
+.checklist {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  padding: 5px;
+}
+
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  margin-bottom: 5px;
+  padding: 4px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.checklist label:last-child {
+  border-bottom: none;
+}
+
+.checklist input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.checklist .officer-dept {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Results ---------- */
+.result-item {
+  font-size: 12px;
+  padding: 8px;
+  border-radius: var(--radius);
+  margin-bottom: 5px;
+}
+
+.result-item.confirmed {
+  background: var(--confirm-bg);
+  color: var(--confirm);
+  border: 1px solid var(--confirm);
+}
+
+.result-item.duplicate {
+  background: var(--alert-bg);
+  color: var(--alert);
+  border: 1px solid var(--alert);
+}
+
+.result-item.waitlisted {
+  background: var(--waitlist-bg);
+  color: var(--waitlist);
+  border: 1px solid var(--waitlist);
+}
+
+/* ---------- Tables ---------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.data-table th, .data-table td {
+  border: 1px solid var(--line);
+  padding: 6px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #eee;
+}
+
+.count-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.count-badge-alert {
+  background: var(--alert);
+}
+
+.count-badge-waitlist {
+  background: var(--waitlist);
+}
+
+.empty-note {
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* ---------- Status pill (table cells) ---------- */
+.status-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.status-pill.confirmed {
+  background: var(--confirm-bg);
+  color: var(--confirm);
+}
+.status-pill.waitlisted {
+  background: var(--waitlist-bg);
+  color: var(--waitlist);
+}
+
+/* ---------- Small inline cancel button ---------- */
+.btn-cancel {
+  width: auto;
+  margin: 0;
+  padding: 3px 8px;
+  font-size: 11px;
+  border: 1px solid var(--alert);
+  background: #ffffff;
+  color: var(--alert);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.btn-cancel:hover {
+  background: var(--alert-bg);
+}
